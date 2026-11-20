@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
 
     const transporter = createEmailTransporter();
     await transporter.sendMail({
-      from: `"Booking Request" <${process.env.BREVO_SMTP_USER}>`,
+      from: '"Booking Request" <info@umeh.site>',
       to: "info@umeh.site",
       replyTo: email,
       subject: `New Booking Request: ${service} from ${name}`,
