@@ -31,7 +31,7 @@ export const projects: Project[] = [
     solution: "Built a responsive storefront with structured product categories and discovery controls.",
     results: "Provides a dedicated online catalogue. This is a storefront preview, not a connected production ordering or checkout system."
   },
-  {{
+  {
     id: 1,
     title: "Mega Resources Ghana — Borehole Drilling & Water Solutions",
     description: "SEO-focused business website for a Ghanaian borehole drilling contractor, showcasing water-well services, completed projects, customer reviews and quote requests.",
