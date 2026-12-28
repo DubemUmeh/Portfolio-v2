@@ -439,4 +439,5 @@ export const projects: Project[] = [
     challenge: "Ensuring strict data integrity and type safety across the full stack while dealing with complex financial transactions and user states.",
     solution: "Leveraged Drizzle ORM paired with Zod schema validation to guarantee end-to-end type safety from the database layer to the client.",
     results: "Eliminated runtime type errors and improved backend response times by streamlining complex relational queries."
+  }
 ];
