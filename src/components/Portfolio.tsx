@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
-import { Card, CardContent } from "@/app/ui/card";
+import { Card } from "@/app/ui/card";
 import LiveProjectPreview from "@/components/LiveProjectPreview";
 import { projects } from "@/lib/data";
 import createSlug from "@/util/use-slug";
@@ -54,7 +53,7 @@ export default function Portfolio() {
             ))}
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="wait">
               {filteredProjects.map((project, index) => (
                 <motion.div
@@ -65,48 +64,13 @@ export default function Portfolio() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.4, delay: index * 0.06 }}
                 >
-                  <Link href={`/projects/${createSlug(project.title)}`}>
-                    <motion.div whileHover={{ y: -10 }} transition={{ type: "spring", stiffness: 300 }} className="h-full">
-                      <Card className="glass backdrop-blur-md border border-[rgba(136,132,132,0.2)] hover:border-foreground/30 overflow-hidden transition-all cursor-pointer group h-full flex flex-col">
+                  <Link href={`/projects/${createSlug(project.title)}`} className="block">
+                    <motion.div whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 300 }}>
+                      <Card className="overflow-hidden rounded-2xl border border-black/10 bg-[#fff7e8] p-0 shadow-none transition-colors hover:border-black/25">
                         <LiveProjectPreview title={project.title} url={project.liveUrl} compact className="rounded-none" />
-                        <CardContent className="px-6 pb-5 pt-5 flex flex-col">
-                          <h3 className="text-xl font-semibold mb-2 tracking-tight text-[#0a0a0a]">{project.title}</h3>
-                          <p className="text-[#525252] text-sm leading-relaxed">{project.description}</p>
-                          <div className="pt-5">
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              {project.tags.map((tag) => (
-                                <span key={tag} className="rounded-full border border-[rgba(10,10,10,0.08)] px-3 py-1 text-[0.72rem] font-semibold uppercase text-[#737373] bg-[rgba(255,255,255,0.8)]">
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                            <div className="flex flex-wrap gap-3 text-sm font-mono text-[#525252]">
-                              {(project.liveUrls ?? (project.liveUrl ? [{ label: "LIVE", url: project.liveUrl }] : [])).map((liveLink) => (
-                                <button
-                                  key={liveLink.url}
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    window.open(liveLink.url, "_blank", "noopener,noreferrer");
-                                  }}
-                                  className="inline-flex items-center gap-1 hover:text-[#0a0a0a] transition-colors bg-none border-none p-0 cursor-pointer"
-                                >
-                                  <ExternalLink className="w-4 h-4" /> {liveLink.label}
-                                </button>
-                              ))}
-                              <button
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  e.stopPropagation();
-                                  window.open(project.githubUrl, "_blank", "noopener,noreferrer");
-                                }}
-                                className="inline-flex items-center gap-1 hover:text-[#0a0a0a] transition-colors bg-none border-none p-0 cursor-pointer"
-                              >
-                                <Github className="w-4 h-4" /> CODE
-                              </button>
-                            </div>
-                          </div>
-                        </CardContent>
+                        <div className="bg-[linear-gradient(135deg,#fff7e8_0%,#f4f0e8_100%)] px-5 py-2.5">
+                          <h3 className="text-lg font-semibold tracking-tight text-[#171512]">{project.title}</h3>
+                        </div>
                       </Card>
                     </motion.div>
                   </Link>
