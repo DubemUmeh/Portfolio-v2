@@ -14,8 +14,8 @@ export default function Portfolio() {
   const categories = [
     { id: "all", label: "ALL" },
     { id: "web", label: "WEB" },
-    // { id: "backend", label: "BACKEND" },
-    // { id: "fullstack", label: "FULLSTACK" },
+    { id: "backend", label: "BACKEND" },
+    { id: "fullstack", label: "FULLSTACK" },
     { id: "mobile", label: "MOBILE" },
   ];
 
@@ -91,15 +91,19 @@ export default function Portfolio() {
                               ))}
                             </div>
                             <div className="flex flex-wrap gap-3 text-sm font-mono text-[#525252]">
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  window.open(project.liveUrl, '_blank');
-                                }}
-                                className="inline-flex items-center gap-1 hover:text-[#0a0a0a] transition-colors bg-none border-none p-0 cursor-pointer"
-                              >
-                                <ExternalLink className="w-4 h-4" /> LIVE
-                              </button>
+                              {(project.liveUrls ?? (project.liveUrl ? [{ label: "LIVE", url: project.liveUrl }] : [])).map((liveLink) => (
+                                <button
+                                  key={liveLink.url}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    window.open(liveLink.url, "_blank", "noopener,noreferrer");
+                                  }}
+                                  className="inline-flex items-center gap-1 hover:text-[#0a0a0a] transition-colors bg-none border-none p-0 cursor-pointer"
+                                >
+                                  <ExternalLink className="w-4 h-4" /> {liveLink.label}
+                                </button>
+                              ))}
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
