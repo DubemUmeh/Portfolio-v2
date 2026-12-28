@@ -6,7 +6,7 @@ import { ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent } from "@/app/ui/card";
 import LiveProjectPreview from "@/components/LiveProjectPreview";
-import { projects, } from "@/lib/data";
+import { projects } from "@/lib/data";
 import createSlug from "@/util/use-slug";
 
 export default function Portfolio() {
@@ -47,7 +47,8 @@ export default function Portfolio() {
                   filter === category.id
                     ? "bg-[rgba(155,144,144,0.95)] text-[#0a0a0a] border-[rgba(10,10,10,0.12)] shadow-[0_10px_30px_rgba(15,23,42,0.08)]"
                     : "bg-[rgba(255,255,255,0.55)] text-[#525252] border-[rgba(10,10,10,0.08)] hover:bg-[rgba(255,255,255,0.8)]"
-                }`}>
+                }`}
+              >
                 {category.label}
               </button>
             ))}
@@ -68,10 +69,10 @@ export default function Portfolio() {
                     <motion.div whileHover={{ y: -10 }} transition={{ type: "spring", stiffness: 300 }} className="h-full">
                       <Card className="glass backdrop-blur-md border border-[rgba(136,132,132,0.2)] hover:border-foreground/30 overflow-hidden transition-all cursor-pointer group h-full flex flex-col">
                         <LiveProjectPreview title={project.title} url={project.liveUrl} compact className="rounded-none" />
-                        <CardContent className="px-6 pb-4 pt-2 flex flex-col flex-1">
+                        <CardContent className="px-6 pb-5 pt-5 flex flex-col">
                           <h3 className="text-xl font-semibold mb-2 tracking-tight text-[#0a0a0a]">{project.title}</h3>
-                          <p className="text-[#525252] mb-auto text-sm">{project.description}</p>
-                          <div className="mt-auto pt-4">
+                          <p className="text-[#525252] text-sm leading-relaxed">{project.description}</p>
+                          <div className="pt-5">
                             <div className="flex flex-wrap gap-2 mb-4">
                               {project.tags.map((tag) => (
                                 <span key={tag} className="rounded-full border border-[rgba(10,10,10,0.08)] px-3 py-1 text-[0.72rem] font-semibold uppercase text-[#737373] bg-[rgba(255,255,255,0.8)]">
@@ -95,8 +96,9 @@ export default function Portfolio() {
                               ))}
                               <button
                                 onClick={(e) => {
+                                  e.preventDefault();
                                   e.stopPropagation();
-                                  window.open(project.githubUrl, '_blank');
+                                  window.open(project.githubUrl, "_blank", "noopener,noreferrer");
                                 }}
                                 className="inline-flex items-center gap-1 hover:text-[#0a0a0a] transition-colors bg-none border-none p-0 cursor-pointer"
                               >
