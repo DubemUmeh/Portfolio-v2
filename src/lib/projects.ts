@@ -5,6 +5,7 @@ export type Project = {
   image: string | null;
   tags: string[];
   liveUrl: string;
+  liveUrls?: { label: string; url: string }[];
   githubUrl: string;
   category: "web" | "mobile" | "backend" | "fullstack";
   fullDescription: string;
@@ -16,6 +17,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 15,
+    title: "Clares Pastries",
+    description: "Responsive bakery storefront for Clares Cakes & Pastries, presenting its cake, pastry and baked-goods catalogue with product discovery and filtering.",
+    image: null,
+    tags: ["Next.js","TypeScript","Tailwind CSS","Bakery"],
+    liveUrl: "https://clares.umeh.site",
+    githubUrl: "https://github.com/DubemUmeh/Clares-Pastries",
+    category: "web",
+    fullDescription: "A responsive digital storefront for Clares Cakes & Pastries in Lagos. The experience organises the bakery's range of cakes, cupcakes, doughnuts, croissants, bread and savoury pastries into a clear catalogue, making it easier for visitors to explore products and discover items by category.",
+    features: ["Bakery product catalogue across cakes, cupcakes, doughnuts, croissants, bread and savoury pastries","Product search, category filtering and sorting","Responsive mobile and desktop browsing"],
+    challenge: "Presenting a varied bakery catalogue in an inviting, easy-to-browse format.",
+    solution: "Built a responsive storefront with structured product categories and discovery controls.",
+    results: "Provides a dedicated online catalogue. This is a storefront preview, not a connected production ordering or checkout system."
+  },
+  {{
     id: 1,
     title: "Mega Resources Ghana — Borehole Drilling & Water Solutions",
     description: "SEO-focused business website for a Ghanaian borehole drilling contractor, showcasing water-well services, completed projects, customer reviews and quote requests.",
@@ -37,6 +53,82 @@ export const projects: Project[] = [
     challenge: "Presenting a technically diverse set of groundwater and drilling services clearly to prospective customers while making it easier for search engines and visitors to understand each service and submit a relevant enquiry.",
     solution: "Built a structured service and project content experience with dedicated service information, clear calls to action, project details, review content and quote-request workflows. The implementation uses Next.js, TypeScript, Tailwind CSS, Drizzle ORM, PostgreSQL and Cloudinary, with SEO-friendly page content and local-intent terminology around borehole drilling and water solutions in Ghana.",
     results: "Delivered a maintainable marketing website and admin workflow that lets the company keep service, project, gallery and review content current, and gives prospective customers a direct path to request a site survey or quotation."
+  },
+  {
+    id: 16,
+    title: "Egrow",
+    description: "Investment-focused brand website with an editorial visual direction, animated landing experience and responsive content sections.",
+    image: null,
+    tags: ["Next.js","TypeScript","Tailwind CSS","Framer Motion"],
+    liveUrl: "https://egrow.umeh.site",
+    githubUrl: "https://github.com/DubemUmeh/Egrow",
+    category: "web",
+    fullDescription: "An investment-brand website built around an editorial landing-page experience. Adapted from an Argot-inspired direction, the site combines an animated hero with responsive content sections introducing investment themes and market perspectives.",
+    features: ["Animated editorial hero and page transitions","Responsive investment-theme content sections","Brand-led typography and visual hierarchy"],
+    challenge: "Giving an investment-oriented brand a distinctive visual experience without making content difficult to scan.",
+    solution: "Used an editorial layout, animated hero treatment and responsive sections to balance visual character with readability.",
+    results: "A polished digital presence for Egrow. Any market figures or examples are illustrative, not live investment performance or an operating investment service."
+  },
+  {
+    id: 17,
+    title: "Media Plug",
+    description: "Full-stack social media account marketplace with authentication, inventory management, checkout, wallet transactions and administrative operations.",
+    image: null,
+    tags: ["Next.js","Better Auth","Drizzle ORM","PostgreSQL","Bachs HQ","Zustand"],
+    liveUrl: "https://media-plug.umeh.site",
+    githubUrl: "https://github.com/DubemUmeh/media-plug",
+    category: "fullstack",
+    fullDescription: "A full-stack marketplace for listing and purchasing social media accounts. It combines product discovery and cart flows with authenticated user accounts, order processing, wallet and ledger operations, and administrative tools. The backend uses Better Auth, Drizzle ORM and PostgreSQL, with Bachs HQ integrated into payment flows.",
+    features: ["Social account listings and product discovery","Better Auth identity and role-aware access","Cart, checkout and order lifecycle","Bachs HQ payment integration and webhooks","Wallet balances and transaction ledger","Encrypted inventory credential storage","Administrative listing, user and order workflows"],
+    challenge: "Connecting browsing, payment confirmation, inventory and fulfilment while protecting credentials and maintaining consistent financial records.",
+    solution: "Implemented a Next.js full-stack system with PostgreSQL persistence, Better Auth, server-side payment verification, webhook processing and controlled inventory access.",
+    results: "An integrated marketplace workflow spanning account discovery, payment, order tracking, wallet activity and administration."
+  },
+  {
+    id: 18,
+    title: "VisaFlow",
+    description: "Visa application platform consolidating applicant workflows, staff operations, document handling and payment features in a standalone Next.js application.",
+    image: null,
+    tags: ["Next.js","TypeScript","Drizzle ORM","PostgreSQL","Authentication","Payments"],
+    liveUrl: "https://visaflow-web-eight.vercel.app",
+    githubUrl: "https://github.com/DubemUmeh/Visaflow",
+    category: "fullstack",
+    fullDescription: "A visa application platform migrated into a standalone Next.js application. It brings applicant and staff workflows together with authentication, country and visa information, application records, document handling, payments and wallet-related functionality.",
+    features: ["Applicant and staff authentication","Country and visa information management","Visa application and document workflows","Payment and wallet functionality","Drizzle-backed PostgreSQL data access","S3-compatible document storage","REST API routes and server-sent events"],
+    challenge: "Consolidating a multi-package application and separate backend into a maintainable Next.js codebase.",
+    solution: "Moved the application into the Next.js App Router with server-side route handlers, shared validation, Drizzle-backed PostgreSQL access and compatible storage and event mechanisms.",
+    results: "A unified Next.js application structure for applicant journeys and internal visa-processing operations."
+  },
+  {
+    id: 19,
+    title: "Prince Nelson School Management System",
+    description: "School results management platform for recording assessments, approving term results and delivering student report cards.",
+    image: null,
+    tags: ["Next.js","TypeScript","Prisma","Education"],
+    liveUrl: "",
+    githubUrl: "https://github.com/DubemUmeh/Prince-Nelson-School-Management-System",
+    category: "fullstack",
+    fullDescription: "A results-focused school management platform for a single school. Administrators manage sessions, terms, classes, teachers and students; teachers enter continuous-assessment and examination scores; management approves results before parents and students access termly reports.",
+    features: ["Academic sessions, terms, classes, teachers and student records","Continuous assessment and examination score entry","Automated totals, averages and grading","Management review and approval","Admission number and secret PIN result access","PDF termly report cards"],
+    challenge: "Making term-result preparation consistent while ensuring results are reviewed before release.",
+    solution: "Structured role-specific administration, teacher assessment entry and management approval around centralised grading and report generation.",
+    results: "A focused digital workflow for preparing, approving and distributing termly academic results."
+  },
+  {
+    id: 20,
+    title: "Davidtron",
+    description: "Business website for a Ghanaian electrical engineering and solar solutions company, presenting its services, products and locations across two design versions.",
+    image: null,
+    tags: ["Next.js","TypeScript","Solar Energy","Electrical Engineering"],
+    liveUrl: "https://davidtron.umeh.site",
+    liveUrls: [{ label: "Design 1", url: "https://davidtron.umeh.site" }, { label: "Design 2", url: "https://davidtron-v2.umeh.site" }],
+    githubUrl: "https://github.com/DubemUmeh/Davidtron",
+    category: "web",
+    fullDescription: "A digital business presence for Davidtron, a Ghanaian electrical engineering, electronics and solar solutions company. The website introduces services including solar panel installations and lithium battery storage, and provides location information for its retail presence in Takoradi Mall and Accra. Two live design versions are available.",
+    features: ["Electrical engineering and electronics services","Solar panel installation and lithium battery storage","Product and service information","Takoradi Mall and Accra location details","Two published design versions"],
+    challenge: "Communicating a broad technical service offering clearly across two visual directions.",
+    solution: "Created responsive business-site experiences organising services, products and locations into a customer-facing presentation.",
+    results: "Two published website design directions for Davidtron's electrical, electronics and solar business."
   },
   {
     id: 2,
@@ -61,6 +153,52 @@ export const projects: Project[] = [
     challenge: "Making a broad range of printing, branding and creative production services easy to discover and understand, while helping different customer groups identify the right service and submit a clear enquiry.",
     solution: "Built a multi-page website with structured service categories and detailed service pages, location-relevant metadata for Takoradi and Ghana, a gallery, and clear quote and booking pathways. The implementation uses Next.js, TypeScript, Drizzle ORM, PostgreSQL/Neon and Cloudinary-supported media management.",
     results: "Delivered a service-focused online presence that explains GGP Images' print and branding capabilities, supports local discovery for printing services in Takoradi, and gives customers a direct route to enquire about production work."
+  },
+  {
+    id: 21,
+    title: "Supplier API",
+    description: "Go and PostgreSQL API foundation for authorised resellers to access supplier catalogue, pricing, availability and order workflows securely.",
+    image: null,
+    tags: ["Go","PostgreSQL","OAuth 2.0","JWT","Webhooks","API"],
+    liveUrl: "",
+    githubUrl: "https://github.com/DubemUmeh/Supplier-API",
+    category: "backend",
+    fullDescription: "A supplier-side API under active development, designed to expose controlled catalogue and order capabilities to authorised reseller integrations. It uses OAuth 2.0 client credentials and RS256-signed short-lived JWTs with scopes, with PostgreSQL supporting business records.",
+    features: ["OAuth 2.0 client-credentials authentication","RS256 short-lived scoped JWTs","Argon2id client-secret hashing","Catalogue and reseller pricing endpoints","Availability, reservations and supplier orders","Idempotency, signed webhooks and audit logs"],
+    challenge: "Exposing supplier capabilities to authorised resellers without unrestricted inventory access or duplicate order operations.",
+    solution: "Designed scoped API access with hashed client secrets, signed tokens, idempotent operations, webhook signing and audit trails.",
+    results: "An API foundation for reseller workflows. The project is in progress and is not presented as production-ready."
+  },
+  {
+    id: 22,
+    title: "Lady Porsh",
+    description: "Beauty and cosmetics storefront for discovering skincare, makeup and personal-care products, available in two live design versions.",
+    image: null,
+    tags: ["Next.js","E-Commerce","Beauty","Responsive Design"],
+    liveUrl: "https://porsh-1.umeh.site",
+    liveUrls: [{ label: "Design 1", url: "https://porsh-1.umeh.site" }, { label: "Design 2", url: "https://porsh-2.umeh.site" }],
+    githubUrl: "https://github.com/The-Luckytwins/Lady-Porsh",
+    category: "web",
+    fullDescription: "A premium beauty storefront concept for Lady Porsh, focused on skincare, makeup and everyday beauty essentials. The experience is designed around product discovery and a polished retail presentation, with two published design versions.",
+    features: ["Skincare, makeup and beauty product presentation","Product discovery and shopping-cart interactions","Responsive storefront layouts","Two live design versions"],
+    challenge: "Presenting beauty products clearly while maintaining a premium brand feel across devices.",
+    solution: "Organised the storefront around product-led browsing, a restrained visual hierarchy and responsive shopping interactions.",
+    results: "Two live design directions for the Lady Porsh beauty storefront."
+  },
+  {
+    id: 23,
+    title: "InvestCore",
+    description: "Investment research and education brand website presenting market themes across equities, fixed income and real assets.",
+    image: null,
+    tags: ["Next.js","Investment Research","Financial Education","Responsive Design"],
+    liveUrl: "",
+    githubUrl: "https://github.com/The-Luckytwins/InvestCore",
+    category: "web",
+    fullDescription: "An investment research and education brand website structured around market insights and major asset classes, including global equities, fixed income and real assets. Editorial content and illustrative data visualisations explain investment themes and support informed exploration.",
+    features: ["Investment research themes across asset classes","Global equities, fixed income and real assets","Market insight and educational sections","Illustrative charts and responsive layouts"],
+    challenge: "Explaining complex investment topics accessibly without implying unsupported performance claims.",
+    solution: "Used an editorial experience with asset-class sections and illustrative visualisations.",
+    results: "A digital home for investment education and research themes. Charts are illustrative, not live portfolio data or evidence of an operating investment service."
   },
   {
     id: 3,
@@ -301,5 +439,4 @@ export const projects: Project[] = [
     challenge: "Ensuring strict data integrity and type safety across the full stack while dealing with complex financial transactions and user states.",
     solution: "Leveraged Drizzle ORM paired with Zod schema validation to guarantee end-to-end type safety from the database layer to the client.",
     results: "Eliminated runtime type errors and improved backend response times by streamlining complex relational queries."
-  }
 ];
