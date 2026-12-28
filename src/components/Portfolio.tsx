@@ -66,10 +66,10 @@ export default function Portfolio() {
                 >
                   <Link href={`/projects/${createSlug(project.title)}`} className="block">
                     <motion.div whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 300 }}>
-                      <Card className="overflow-hidden rounded-2xl border border-black/10 bg-[#111111] p-0 shadow-none transition-colors hover:border-black/25">
+                      <Card className="overflow-hidden rounded-2xl border border-black/10 bg-[#fff7e8] p-0 shadow-none transition-colors hover:border-black/25">
                         <LiveProjectPreview title={project.title} url={project.liveUrl} compact className="rounded-none" />
-                        <div className="bg-[#111111] px-5 py-4">
-                          <h3 className="text-lg font-semibold tracking-tight text-white">{project.title}</h3>
+                        <div className="bg-[linear-gradient(135deg,#fff7e8_0%,#f4f0e8_100%)] px-5 py-2.5">
+                          <h3 className="text-lg font-semibold tracking-tight text-[#171512]">{project.title}</h3>
                         </div>
                       </Card>
                     </motion.div>
