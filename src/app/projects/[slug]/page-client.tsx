@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import LiveProjectPreview from "@/components/LiveProjectPreview";
 import { Project } from "@/lib/data";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { RelatedLinks } from "@/components/InternalLink";
@@ -41,18 +41,7 @@ export default function ProjectPageClient({ project, relatedProjects }: Props) {
           transition={{ duration: 0.6 }}
         >
           <div className="mb-12 rounded-[2.4rem] overflow-hidden border border-[rgba(10,10,10,0.06)] shadow-[0_24px_60px_rgba(15,23,42,0.06)]">
-            {project.image && (
-              <Image
-              src={project.image}
-              alt={project.title}
-              className="w-full h-96 object-cover"
-              width={1000}
-              height={1000}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              priority
-              loading="eager"
-              />
-            )}
+            <LiveProjectPreview title={project.title} url={project.liveUrl} />
           </div>
 
           <div className="mb-16">

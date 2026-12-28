@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent } from "@/app/ui/card";
+import LiveProjectPreview from "@/components/LiveProjectPreview";
 import { projects, } from "@/lib/data";
 import createSlug from "@/util/use-slug";
 
@@ -66,19 +67,7 @@ export default function Portfolio() {
                   <Link href={`/projects/${createSlug(project.title)}`}>
                     <motion.div whileHover={{ y: -10 }} transition={{ type: "spring", stiffness: 300 }} className="h-full">
                       <Card className="glass backdrop-blur-md border border-[rgba(136,132,132,0.2)] hover:border-foreground/30 overflow-hidden transition-all cursor-pointer group h-full flex flex-col">
-                        {/* <div className="relative overflow-hidden bg-[rgba(10,10,10,0.03)]">
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            loading="lazy"
-                          />
-                          <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <span className="text-sm font-semibold uppercase tracking-[0.16em] text-white border border-white/25 rounded-full px-4 py-2">
-                              View Project
-                            </span>
-                          </div>
-                        </div> */}
+                        <LiveProjectPreview title={project.title} url={project.liveUrl} compact className="rounded-none" />
                         <CardContent className="px-6 pb-4 pt-2 flex flex-col flex-1">
                           <h3 className="text-xl font-semibold mb-2 tracking-tight text-[#0a0a0a]">{project.title}</h3>
                           <p className="text-[#525252] mb-auto text-sm">{project.description}</p>
