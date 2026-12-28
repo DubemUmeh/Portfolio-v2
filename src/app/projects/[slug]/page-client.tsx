@@ -62,24 +62,29 @@ export default function ProjectPageClient({ project, relatedProjects }: Props) {
             <p className="text-[1.1rem] leading-[1.72] text-[#525252] mb-8 max-w-3xl">{project.description}</p>
 
             <div className="flex flex-wrap gap-3 mb-8">
-              <Link
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#0a0a0a] text-white font-semibold hover:bg-[#262626] transition-all shadow-[0_4px_14px_rgba(10,10,10,0.18)]"
-              >
-                <ExternalLink className="w-4 h-4" />
-                View Live
-              </Link>
-              <Link
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border border-[rgba(10,10,10,0.12)] bg-[rgba(255,255,255,0.72)] text-[#0a0a0a] font-semibold hover:bg-white hover:border-[rgba(10,10,10,0.2)] transition-all"
-              >
-                <Github className="w-4 h-4" />
-                View Code
-              </Link>
+              {(project.liveUrls ?? (project.liveUrl ? [{ label: "View Live", url: project.liveUrl }] : [])).map((liveLink) => (
+                <Link
+                  key={liveLink.url}
+                  href={liveLink.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#0a0a0a] text-white font-semibold hover:bg-[#262626] transition-all shadow-[0_4px_14px_rgba(10,10,10,0.18)]"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  {liveLink.label}
+                </Link>
+              ))}
+              {project.githubUrl && (
+                <Link
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border border-[rgba(10,10,10,0.12)] bg-[rgba(255,255,255,0.72)] text-[#0a0a0a] font-semibold hover:bg-white hover:border-[rgba(10,10,10,0.2)] transition-all"
+                >
+                  <Github className="w-4 h-4" />
+                  View Code
+                </Link>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-2">
