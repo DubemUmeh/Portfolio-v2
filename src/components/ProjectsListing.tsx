@@ -33,7 +33,7 @@ export default function ProjectsListing() {
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
     const pageValue = params.get("page");
-    const shouldRemovePage = !pageValue || pageValue === "1" || !/^\\d+$/.test(pageValue);
+    const shouldRemovePage = !pageValue || pageValue === "1" || !/^\d+$/.test(pageValue);
     const shouldClampPage = !shouldRemovePage && Number(pageValue) > totalPages;
 
     if (shouldRemovePage) {
